@@ -6,24 +6,22 @@ Online appendix and code for the paper "Human-in-the-Loop Guardrails in AI Agent
 
 | File | Description |
 | --- | --- |
-| `appendix.pdf` | Regular expressions, guardrail types, scanning procedure, stage keywords, and results per pattern |
+| `appendix.pdf` | Regular expressions, guardrail types, scanning procedure, stage patterns, and results per pattern |
+| `regex_scan.ipynb` | Keyword scan of all 1,877,981 distinct skills for RQ1 and RQ2 |
 | `bertopic_analysis.ipynb` | Topic modeling for RQ3 on a 10% random sample (187,798 skills) |
 
 ## Data
 
 We use the GitSkills dataset (version 1.0.0), which is not redistributed here. It is available from Zenodo: https://doi.org/10.5281/zenodo.21875637
 
-## Running the notebook
+## Running the notebooks
 
-The notebook was written for Google Colab with a T4 GPU.
+Both notebooks were written for Google Colab and can be run separately. Run the cells in order. The first cell of each downloads the dataset (about 42 GB) to Google Drive, so check that you have enough space.
 
-1. Open `bertopic_analysis.ipynb` in Colab and select a GPU runtime.
-2. Run the cells in order. The first cell downloads the dataset (about 42 GB) to Google Drive, so check that you have enough space.
-3. Embedding the sentences takes about two hours. Progress is saved to Drive, so an interrupted run can resume.
-
-The last cell calculates precision and needs a labelled CSV file. All other cells run without it.
+- `regex_scan.ipynb` does not need a GPU.
+- `bertopic_analysis.ipynb` needs a GPU (we used a T4). Embedding the sentences takes about two hours, and progress is saved to Drive, so an interrupted run can resume. The last cell calculates precision and needs a labelled CSV file. All other cells run without it.
 
 ## Notes
 
 - Matches are candidate guardrails. A match shows that a line contains the wording, not that the instruction was verified.
-- Two patterns in the notebook (`human_review` and `review_by_human`) differ from the full-dataset scan, and the notebook matches sentences instead of lines. Counts from the two analyses are not directly comparable.
+- Two patterns (`human_review` and `review_by_human`) differ between the notebooks, and `bertopic_analysis.ipynb` matches sentences instead of lines. Counts from the two analyses are not directly comparable.
